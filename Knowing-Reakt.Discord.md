@@ -30,7 +30,7 @@ The "diffing" task is unable to dive two layers deep into its comparison as comp
 
 To visualize this, let us say that we have a component called `Comp1` that has a writable prop called "value":
 ```kotlin
-let value by writable(0)
+var value by writable(0)
 render {
   Comp1("value" to 0)
 }
