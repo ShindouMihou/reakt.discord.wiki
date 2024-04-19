@@ -1,13 +1,13 @@
-Reakt.Discord has multiple concepts and mechanics that one should understand before delving into the framework. It is important to understand these to avoid encountering weird bugs and misunderstandings with the framework. Among the many concepts, we will primarily be discussing about these important topics here:
+Reakt.Discord has multiple concepts and mechanics that one should understand before delving into the framework. It is important to understand these to avoid encountering weird bugs and misunderstandings with the framework. Among the many concepts, we will primarily be discussing these important topics here:
 1. Reactivity
 2. Incremental Renders
 3. Component Memory
 
 # Reactivity
 
-To understand Reakt.Discord, one has to first understand the concept of Reactivity. For most web developers, this is a simple concept to understand. Reactivity refers to the ability of the application to react to changes in data, in our case, that is the ability to react to changes in states.
+To understand Reakt.Discord, one has first to understand the concept of Reactivity. For most web developers, this is a simple concept to understand. Reactivity refers to the ability of the application to react to changes in data, in our case, that is the ability to react to changes in states.
 
-- A **view** refers to the canvas that is created, or in our case, the embed or text that was sent to the user.
+- A **view** refers to the canvas that is created, or in our case, the embed, the buttons, the select menus, and the text that was sent to the user.
 - A **state** refers to either a `Writable` or a `ReadOnly` whose value may change and will cause the view to be re-created, or re-rendered and updated to the user.
 - A **hook** refers to a specific action that is acted on a specific event, such as when a part of the view appears or is removed. 
 - A **component** refers to a specific part of the view that contains one or more of either an embed, message component such as a button, or text. It will also have its own various variables, states, and hooks.
@@ -19,12 +19,12 @@ When the view is re-created, all component instances are re-created from scratch
 
 Additionally, another important concept to understand that will be used in later sectors is **High-level** and **Low-level components** which indicates the importance a component has when it comes to re-rendering:
 - **High-level Components** are considered the ground-level depth components, and these are components that are directly invoked in the view's `render` method. When you call a component, such as `Embed` into your `event.R`'s `render` method, that `Embed` is considered a high-level component. A high-level component will be used as a basis for the `diffing` comparison during a re-render to help with incremental renders.
--  **Low-level Components** are considered the unknown depth components. These components are components rendered inside another component, for example, we can have a component that renders a `Embed`, that `Embed` inside that component is considered a low-level component. This is important to know as **low-level components are not considered in incremental renders**.
+-  **Low-level Components** are considered the unknown depth components. These components are components rendered inside another component, for example, we can have a component that renders a `Embed`, and that `Embed` inside that component is considered a low-level component. This is important to know as **low-level components are not considered in incremental renders**.
 # Incremental Renders
 
-Recreating the entire canvas can be expensive and unnecessary, especially when components have various hooks that perform requests to various APIs and other heavy tasks. As such, incremental renders is needed to help circumnavigate that issue.
+Recreating the entire canvas can be expensive and unnecessary, especially when components have various hooks that perform requests to various APIs and other heavy tasks. As such, incremental renders are needed to help circumnavigate that issue.
 
-Incremental Renders is a simple concept. When a state changes its values, the Reakt renderer performs what is called a "diffing" task which will compare the previous and currently re-rendered view's high-level components. As indicated in the previous section, a high-level component are those components that are rendered inside the primary `render` method (`event.R`'s `render`) while a low-level component are those components rendered inside another component's `render` method.
+Incremental Renders is a simple concept. When a state changes its values, the Reakt renderer performs what is called a "diffing" task which will compare the previous and currently re-rendered view's high-level components. As indicated in the previous section, a high-level component is those components that are rendered inside the primary `render` method (`event.R`'s `render`) while a low-level component is those components rendered inside another component's `render` method.
 
 The "diffing" task is unable to dive two layers deep into its comparison as components may need to perform its hooks to be fully re-rendered, as such, the diffing task compares between the high-level components to see whether any of the components need to change. For the diffing task to understand when a component needs to change, it looks for an exact component match in terms of state values, keys, component qualified name and props, if it cannot find an exact component match, then it will render the component.
 
